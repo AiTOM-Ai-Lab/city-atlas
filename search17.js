@@ -143,7 +143,7 @@ function results(item){
  const notices=[item.term&&item.missing.length&&('未能讀取 '+item.missing.join('、')+'，未計入結果。'),item.term&&'依字面搜尋既有卡片內容，找到相符字詞，仍須查證。',m.trending&&'目前缺少經核對的連續期別，無法判定成長或最新趨勢。',purpose&&'現有卡片未逐筆驗證實際付款。預算、報價、使用量和決標紀錄都不足以證明成交。',money&&'目前只提供起步資本分級，尚未按你輸入的金額換算或篩選。',m.inferred&&m.biz.length&&'這是從卡片詞組推測的生意，請先確認搜尋範圍。',!n&&'這些組合只有索引，缺少深入卡，無法據此判定市場需求。'].filter(Boolean)
  let heading=cityN+' 座城市 · '+bizN+' 種生意 · '+fmt(n)+' / '+fmt(view.length)+' 組有深入卡'
  const line=terms.length?'<div class="line">'+terms.map(l=>'<span class="tag">'+esc(l)+'</span>').join('')+'</div>':''
- panel.innerHTML=titlebar+line+'<p class="sub">'+heading+'</p>'+(notices.length?'<div class="warning">'+notices.join('<br>')+'</div>':'')+'<div id="guide"></div><div class="tabs" id="tabs"></div><div id="quick"></div><div id="cards" class="grid"></div><div class="center" id="moreRows"></div><div id="follow"></div><hr class="break"><p class="sub">本頁為模擬情境。卡片尚模擬，引用前請回到原始資料。 <button data-page="method">查看研究方法</button></p>'
+ panel.innerHTML=titlebar+line+'<p class="sub">'+heading+'</p>'+(notices.length?'<div class="warning">'+notices.join('<br>')+'</div>':'')+'<div id="guide"></div><div class="tabs" id="tabs"></div><div id="quick"></div><div id="cards" class="grid"></div><div class="center" id="moreRows"></div><div id="follow"></div><hr class="break"><p class="sub">案例、資本分類與分數皆為模擬，只供測試，請勿引用。 <button data-page="method">查看研究方法</button></p>'
  if(view.length>9){
  const area=[...new Set(view.map(r=>r.c.region))],sector=[...new Set(view.map(r=>r.b.category))]
  const section=document.createElement('div');section.id='refine19'
@@ -191,7 +191,7 @@ function guide(records){
 }
 function refs(d){
  let links=[...new Set((d?.src||[]).filter(u=>{try{return /^https?:$/.test(new URL(u).protocol)}catch{return false}}))]
- return links.length?'<details class="sources"><summary>卡片來源（'+links.length+'）</summary><p class="mini">連結對應整張卡，尚未逐句核對。</p>'+links.map((u,i)=>out(u,(i+1)+'. '+new URL(u).hostname.replace(/^www\./,'')+' · '+new URL(u).pathname.slice(-36))).join('')+'</details>':'<small>未提供可用的原始網址</small>'
+ return links.length?'<details class="sources"><summary>模擬來源（'+links.length+'）</summary><p class="mini">這個連結說明測試資料如何產生。</p>'+links.map((u,i)=>out(u,(i+1)+'. '+new URL(u).hostname.replace(/^www\./,'')+' · '+new URL(u).pathname.slice(-36))).join('')+'</details>':'<small>未提供可用的原始網址</small>'
 }
 const status=(r,d)=>!r.deep?'僅有索引':!d?'讀取失敗':d.flag?'有爭議，暫緩引用':'模擬'
 function saveBtn(k){return '<button class="circle '+(saved.includes(k)?'starred':'')+'" aria-pressed="'+saved.includes(k)+'" data-save="'+k+'" aria-label="'+(saved.includes(k)?'取消收藏':'加入收藏')+'">'+ico('mark')+'</button>'}
@@ -217,7 +217,7 @@ function tray(){$('tray').hidden=!selected.length;$('tray').innerHTML='<button i
 let detailToken=0
 async function details(k){
  const token=epoch,request=++detailToken,r=lookup(k),d=await read(r);if(token!==epoch||request!==detailToken)return
- dlg.innerHTML='<div class="row dtop"><span class="tag">'+status(r,d)+'</span><div>'+saveBtn(k)+'<button class="circle" id="dismiss" aria-label="關閉">'+ico('close')+'</button></div></div><div class="inside"><h2 id="dtitle">'+esc(r.c.zh)+' · '+esc(r.b.zh)+'</h2><p class="mini">'+esc(r.c.en)+'　/　'+esc(r.b.category)+'　/　'+r.b.capital+'資本</p><p>'+esc(r.b.one_line)+'</p><p class="mini">卡號　'+esc(r.c.id+' / '+r.b.id)+'</p>'+(d?'<p class="mini">代理核對日期　'+esc(d.verified||'未記錄')+'　·　尚未人工核閱</p>':'')+(d?.flag?'<div class="warning">原卡疑義 · 暫緩引用<br>'+esc(typeof d.flag==='string'?d.flag:'警示欄位格式異常，待人工查核。')+'</div>':'')+(d?Object.entries(field).map(([f,t])=>'<h3>'+t+'</h3><p>'+esc(d[f]||'資料未提供')+'</p>').join('')+refs(d):'<div class="warning">'+(r.deep?'未成功載入卡片，請重新載入。':'沒有深入卡，資料缺漏不代表沒有需求。')+'</div>')+'<div class="detailCompare">'+cmpBtn(k)+'</div><div class="guide"><b>建議查證方式</b><br>'+esc(question(r))+'</div><div class="choices">'+chip('全球'+r.b.zh,'比較其他城市')+chip(r.c.zh,'探索'+r.c.zh)+'</div><div class="external">'+(r.deep?out(origin+'weekly.html#card-'+r.c.id.toLowerCase()+'-'+r.b.id,'閱讀完整卡片'):'')+out(origin+'explore.html?view=globe#city-'+r.c.id.toLowerCase()+'-'+r.b.id,'地球探索')+'</div></div>'
+ dlg.innerHTML='<div class="row dtop"><span class="tag">'+status(r,d)+'</span><div>'+saveBtn(k)+'<button class="circle" id="dismiss" aria-label="關閉">'+ico('close')+'</button></div></div><div class="inside"><h2 id="dtitle">'+esc(r.c.zh)+' · '+esc(r.b.zh)+'</h2><p class="mini">'+esc(r.c.en)+'　/　'+esc(r.b.category)+'　/　'+r.b.capital+'資本</p><p>'+esc(r.b.one_line)+'</p><p class="mini">卡號　'+esc(r.c.id+' / '+r.b.id)+'</p>'+(d?'<p class="mini">此卡由測試程式產生，未連接正式研究庫。</p>':'')+(d?.flag?'<div class="warning">原卡疑義 · 暫緩引用<br>'+esc(typeof d.flag==='string'?d.flag:'警示欄位格式異常，待人工查核。')+'</div>':'')+(d?Object.entries(field).map(([f,t])=>'<h3>'+t+'</h3><p>'+esc(d[f]||'資料未提供')+'</p>').join('')+refs(d):'<div class="warning">'+(r.deep?'未成功載入卡片，請重新載入。':'沒有深入卡，資料缺漏不代表沒有需求。')+'</div>')+'<div class="detailCompare">'+cmpBtn(k)+'</div><div class="guide"><b>建議查證方式</b><br>'+esc(question(r))+'</div><div class="choices">'+chip('全球'+r.b.zh,'比較其他城市')+chip(r.c.zh,'探索'+r.c.zh)+'</div><div class="external">'+(r.deep?out(origin+'weekly.html#card-'+r.c.id.toLowerCase()+'-'+r.b.id,'閱讀完整卡片'):'')+out(origin+'explore.html?view=globe#city-'+r.c.id.toLowerCase()+'-'+r.b.id,'地球探索')+'</div></div>'
  dlg.showModal();dlg.scrollTop=0
 }
 AtlasMarks.watch(()=>{
