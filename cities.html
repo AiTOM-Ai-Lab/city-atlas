@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant-TW" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="fixtures.js"></script><script src="thumbnails.js"></script><script src="photoset.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="fixtures.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>測試版｜找城市｜AiTOM 城市生意</title>
 <link rel="icon" href="orb.svg">
 <style>html[data-theme=light]{color-scheme:light;--orb:#1554fa;--blue:#1554fa;--ink:#0a1730;--muted:#53637a;--mute:#53637a;--line:#dfe6f1;--rule:#dfe6f1;--soft:#eff5ff;--paper:white;--panel:white;--bg:white;--acc:#1554fa;--red:#1554fa;--font:Arial,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
@@ -493,7 +493,7 @@ body.gallery button,body.gallery input{font:inherit;cursor:pointer;border:none;b
 .read{flex-wrap:wrap;row-gap:0}
 @media(max-width:480px){.read{column-gap:9px}#citySearch,#count{font-size:13px}}
 </style>
-<script defer src="photos.js"></script><script defer src="cities.js?v=19"></script>
+<script src="thumbnails.js"></script><script src="photoset.js"></script><script defer src="photos.js"></script><script defer src="cities.js?v=19"></script>
 <style>.atlaslinks .short19{display:none!important}
 .atlasbar :focus-visible{outline:3px solid #609fff;outline-offset:2px}
 .atlasbar #atlasmenu{min-height:44px}
@@ -541,7 +541,7 @@ body[data-atlas-page="explore"].list #listView{overflow:visible}
 <body class="gallery">
 <main id="viewer">
 <div id="scene" aria-hidden="true"></div>
-<aitom-header></aitom-header>
+<aitom-header></aitom-header><div class="ca-disclaimer" role="note" data-ca-module="disclaimer">研究原型，尚未完成人工核閱，請勿作為投資決策依據</div>
 
 <div id="viewbar"><div class="modes" role="navigation" aria-label="找城市"><a href="cities.html" id="photoLink" aria-current="page"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="M3 18l6-5 3 2 5-6 4 5"/></svg>城市實景</a><a href="explore.html?view=globe" id="earthLink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>互動地球</a></div>
 <button id="directoryBtn"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="M16 16l5 5"/></svg>所有城市</button></div>
@@ -557,7 +557,7 @@ body[data-atlas-page="explore"].list #listView{overflow:visible}
 <div id="strip" role="group" aria-label="城市照片"></div>
 </div>
 </main>
-<aitom-footer></aitom-footer>
+<div class="ca-disclaimer ca-disclaimer--footer" role="note" data-ca-module="disclaimer">研究原型，尚未完成人工核閱，請勿作為投資決策依據</div><aitom-footer></aitom-footer>
 <dialog id="library" aria-labelledby="libraryTitle">
 <div class="heading"><h2 id="libraryTitle">所有城市</h2><button class="round" aria-label="關閉">×</button></div>
 <input id="filter" type="search" placeholder="搜尋城市或地區，例如東京、歐洲" aria-label="搜尋城市或地區" autocomplete="off">

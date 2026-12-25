@@ -39,3 +39,6 @@ nav.sections a, .modes a, .modes button, .hot a{min-height:var(--ca-tap)}
 main[tabindex="-1"]:focus{outline:none}
 /* L15 驗證案例步驟編號對比：#666 疊 0.76 透明度後僅 3.4:1，改為不透明（約 5.7:1） */
 nav button i{opacity:1}
+/* L16 首頁建議詞按鈕由腳本稍後插入，先保留高度避免版面跳動 */
+body.home #starters{min-height:44px}
+body.home #stats{min-height:22px}
