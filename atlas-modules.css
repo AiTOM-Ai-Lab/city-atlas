@@ -33,3 +33,7 @@ body main > a[href]{display:inline-flex;align-items:center;min-height:var(--ca-t
 .ca-taplink{display:inline-flex;align-items:center;min-height:var(--ca-tap)}
 /* L09 週報分頁、城市頁模式切換、城市總覽快捷連結：可點高度至少 44px */
 nav.sections a, .modes a, .modes button, .hot a{min-height:var(--ca-tap)}
+/* L13 共用「跳到主要內容」連結：平常隱藏，鍵盤 Tab 時出現 */
+.ca-skip{position:fixed;left:12px;top:-80px;z-index:1000;background:#10243b;color:#fff;padding:10px 16px;border-radius:8px;font:600 15px/1.4 var(--ca-font);text-decoration:none;transition:top .15s}
+.ca-skip:focus{top:12px;outline:3px solid #82c4ff;outline-offset:2px}
+main[tabindex="-1"]:focus{outline:none}

@@ -13,6 +13,15 @@
   function mount(){
     if(document.querySelector('[data-ca-module="disclaimer"]'))return;
     var header=document.querySelector('aitom-header');
+    var main=document.querySelector('main');
+    if(main&&!document.querySelector('.ca-skip')){
+      if(!main.id)main.id='ca-main';
+      if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
+      var sk=document.createElement('a');
+      sk.className='ca-skip';sk.href='#'+main.id;sk.textContent='跳到主要內容';
+      sk.setAttribute('data-ca-module','skip');
+      document.body.insertBefore(sk,document.body.firstChild);
+    }
     var top=bar('');
     if(header&&header.parentNode){header.parentNode.insertBefore(top,header.nextSibling);}
     else{document.body.insertBefore(top,document.body.firstChild);}
