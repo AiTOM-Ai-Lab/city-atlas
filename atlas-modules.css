@@ -1,0 +1,27 @@
+/* atlas-modules.css — 共用元件樣式：聲明條、卡片、篩選列、搜尋框、清單、詳情面板 */
+.ca-disclaimer{
+  font:500 14px/1.6 var(--ca-font);
+  color:var(--ca-notice-ink);
+  background:var(--ca-notice-bg);
+  border-bottom:1px solid var(--ca-notice-line);
+  padding:8px clamp(12px,3.4vw,68px);
+  text-align:center;
+}
+.ca-disclaimer strong{font-weight:700}
+.ca-disclaimer--footer{
+  border:1px solid var(--ca-notice-line);
+  border-radius:var(--ca-radius);
+  margin:16px auto;
+  max-width:min(100% - 24px,1200px);
+}
+/* 共用卡片外觀（供各頁掛 class 使用） */
+.ca-card{background:var(--ca-surface);border:1px solid var(--ca-line);border-radius:14px;color:var(--ca-ink)}
+.ca-filterbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ca-chip{min-height:var(--ca-tap);padding:0 14px;border:1px solid var(--ca-line);border-radius:999px;background:var(--ca-surface);color:var(--ca-ink)}
+.ca-search{min-height:var(--ca-tap);border:1px solid var(--ca-line);border-radius:var(--ca-radius);padding:0 14px;font:inherit}
+.ca-list{display:grid;gap:12px}
+.ca-detail{background:var(--ca-surface);border-radius:16px;color:var(--ca-ink)}
+/* 手機觸控目標：頁面內文字連結與按鈕最小高度 */
+@media (max-width:820px){
+  main a.sample-link, main p > a{display:inline-flex;align-items:center;min-height:var(--ca-tap)}
+}

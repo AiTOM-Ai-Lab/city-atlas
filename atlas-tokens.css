@@ -1,0 +1,16 @@
+/* atlas-tokens.css — city-atlas 共用設計 token（模組化重構，2026-12-26） */
+:root{
+  --ca-ink:#10243b;
+  --ca-muted:#4a5b70;
+  --ca-line:#dce4ee;
+  --ca-surface:#ffffff;
+  --ca-surface-2:#f5f7fa;
+  --ca-accent:#036598;
+  --ca-accent-soft:#e0f4ff;
+  --ca-notice-bg:#fff8e6;
+  --ca-notice-line:#e6c56b;
+  --ca-notice-ink:#5a4300;
+  --ca-radius:10px;
+  --ca-tap:44px;
+  --ca-font:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
