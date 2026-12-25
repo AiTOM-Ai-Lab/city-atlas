@@ -25,3 +25,5 @@
 @media (max-width:820px){
   main a.sample-link, main p > a{display:inline-flex;align-items:center;min-height:var(--ca-tap)}
 }
+/* L06 搜尋輸入框本身的可點高度至少 44px（外框不變） */
+input#q, input#query{min-height:var(--ca-tap)}
