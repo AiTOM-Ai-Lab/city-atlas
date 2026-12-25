@@ -42,3 +42,13 @@ nav button i{opacity:1}
 /* L16 首頁建議詞按鈕由腳本稍後插入，先保留高度避免版面跳動 */
 body.home #starters{min-height:44px}
 body.home #stats{min-height:22px}
+/* L16b 計畫介紹頁：固定頁首下方的聲明條預留頁首高度，避免 JS 事後補 margin 造成跳動 */
+html[data-shell="cinema"] .ca-disclaimer:not(.ca-disclaimer--footer){margin-top:var(--site-header-height,72px)}
+/* L16b 首頁搜尋鈕與地區篩選由腳本稍後填入內容，先保留最終寬度 */
+body.home #go{min-width:95px}
+body.home #shelfRegion{min-width:118px}
+body.home #filter{min-width:98px}
+/* L16b 首頁「搜尋條件」圖示由腳本稍後插入：先保留圖示位置，插入後以絕對定位放回原處 */
+body.home #filter{position:relative;padding-left:35px}
+body.home #filter svg{position:absolute;left:7px;top:50%;transform:translateY(-50%)}
+/* L16b 首頁卡片區稍後才填入：先保留至少一個畫面高度，頁尾聲明不會在視窗內被推走 */ body.home #shelf{min-height:100svh}
