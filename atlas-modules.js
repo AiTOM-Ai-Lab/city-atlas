@@ -16,6 +16,7 @@
     var top=bar('');
     if(header&&header.parentNode){header.parentNode.insertBefore(top,header.nextSibling);}
     else{document.body.insertBefore(top,document.body.firstChild);}
+    if(header&&getComputedStyle(header).position==='fixed'){top.style.marginTop=Math.round(header.getBoundingClientRect().height)+'px';}
     var footer=document.querySelector('aitom-footer');
     var bottom=bar('ca-disclaimer--footer');
     if(footer&&footer.parentNode){footer.parentNode.insertBefore(bottom,footer);}
