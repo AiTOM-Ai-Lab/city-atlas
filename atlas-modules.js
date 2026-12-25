@@ -27,6 +27,18 @@
     if(footer&&footer.parentNode){footer.parentNode.insertBefore(bottom,footer);}
     else{document.body.appendChild(bottom);}
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+  /* 共用元件標記：讓各頁重複出現的卡片、篩選列、搜尋框、清單、詳情面板可被共用樣式與測試辨識（不改外觀） */
+  var MARKS=[
+    ['card','.card,.tile,.entry,.pick,.issue,article.city'],
+    ['filterbar','.modes,.filters,nav.sections,.chips,.hot'],
+    ['search','#ask,#finder,form[role=search]'],
+    ['list','#shelf,.shelf,#list,.columns'],
+    ['detail','dialog#dialog,[role=dialog]']
+  ];
+  function tag(){
+    MARKS.forEach(function(m){document.querySelectorAll(m[1]).forEach(function(el){if(!el.hasAttribute('data-ca-component'))el.setAttribute('data-ca-component',m[0]);});});
+  }
+  function start(){mount();tag();setTimeout(tag,1500);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
   window.CityAtlasModules={disclaimerText:TEXT};
 })();
