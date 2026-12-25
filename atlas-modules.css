@@ -52,3 +52,4 @@ body.home #filter{min-width:98px}
 body.home #filter{position:relative;padding-left:35px}
 body.home #filter svg{position:absolute;left:7px;top:50%;transform:translateY(-50%)}
 /* L16b 首頁卡片區稍後才填入：先保留至少一個畫面高度，頁尾聲明不會在視窗內被推走 */ body.home #shelf{min-height:100svh}
+/* L19 詳情面板內的次要按鈕可點高度至少 44px */ dialog button{min-height:var(--ca-tap)}
