@@ -53,3 +53,14 @@ body.home #filter{position:relative;padding-left:35px}
 body.home #filter svg{position:absolute;left:7px;top:50%;transform:translateY(-50%)}
 /* L16b 首頁卡片區稍後才填入：先保留至少一個畫面高度，頁尾聲明不會在視窗內被推走 */ body.home #shelf{min-height:100svh}
 /* L19 詳情面板內的次要按鈕可點高度至少 44px */ dialog button{min-height:var(--ca-tap)}
+/* L21 地圖城市標籤（首頁、智慧搜尋、城市總覽、計畫介紹的 .pin）可點高度至少 44px；外觀只增高 4px */
+#markers .pin, .scene .pin{min-height:var(--ca-tap);align-items:center;box-sizing:border-box}
+/* L21 計畫介紹頁段落圓點間距只有 21–30px，無法各自放大到 44px；另提供等效的「選擇段落」按鈕（44×44）與 4 個 44px 以上的選項 */
+.ca-chapmenu{position:absolute;right:0;bottom:calc(100% + 8px);z-index:4}
+.ca-chapmenu>button{width:var(--ca-tap);height:var(--ca-tap);border-radius:50%;border:1px solid #ffffff63;background:#03071044;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ca-chapmenu>button svg{width:18px;height:18px;fill:currentColor}
+.ca-chapmenu [role=menu]{position:absolute;right:0;bottom:calc(100% + 6px);display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;background:#0b1626f2;border:1px solid #ffffff33;min-width:150px}
+.ca-chapmenu [role=menu][hidden]{display:none}
+.ca-chapmenu [role=menuitem]{min-height:var(--ca-tap);min-width:44px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:#fff;font:500 15px/1.4 var(--ca-font);text-align:left;justify-content:flex-start;cursor:pointer;white-space:nowrap}
+.ca-chapmenu [role=menuitem][aria-current]{background:#ffffff26}
+.ca-chapmenu [role=menuitem]:hover,.ca-chapmenu [role=menuitem]:focus-visible{background:#ffffff33}

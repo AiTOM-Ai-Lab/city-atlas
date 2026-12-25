@@ -178,10 +178,10 @@
   if(entered)return
   if(reduce.matches||navigator.connection?.saveData)return
   const texture=new Image()
-  texture.decoding='async';texture.onload=()=>{
+  texture.decoding='async';texture.fetchPriority='low';texture.onload=()=>{
    try{draw=window.Dawn.renderer(canvas,texture);sync();wake()}catch{fallback()}
   }
-  texture.src='bluehour.webp'
+  texture.src=matchMedia('(max-width:820px)').matches?'media/bluehour-mobile.webp':'bluehour.webp'
  }
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()})
  canvas.addEventListener('webglcontextrestored',init)
@@ -219,7 +219,17 @@
    track.inert=true
    restoreSearch()
  }else{
-   resize();timeline(Math.max(0,scrollY/height));init()
+   resize();timeline(Math.max(0,scrollY/height))
+   // L21 效能：3D 光影貼圖 bluehour.webp（1.5 MB）改在頁面載入完成、主執行緒空檔時才開始下載；
+   // 在那之前顯示原本的靜態底圖（與不支援 WebGL 時相同），載入後效果與原本一致。
+   const later=()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>init(),{timeout:2000});else setTimeout(init,300)}
+   // L22：等第一次捲動、觸控、點擊或按鍵才啟動 3D 光影；一直沒有操作時，載入完成 6 秒後自動啟動。
+   // 啟動前畫面是原本的靜態底圖，啟動後效果與原本一致。
+   const evs=['scroll','pointerdown','touchstart','keydown','wheel']
+   let armed=false
+   const go=()=>{if(armed)return;armed=true;evs.forEach(e=>removeEventListener(e,go));clearTimeout(auto);later()}
+   const auto=setTimeout(go,6000)
+   evs.forEach(e=>addEventListener(e,go,{once:true,passive:true}))
  }
  $('handoff').onsubmit=e=>{
   const q=e.currentTarget.elements.q.value.trim()
