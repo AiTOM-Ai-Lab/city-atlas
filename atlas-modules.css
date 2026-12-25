@@ -64,3 +64,11 @@ body.home #filter svg{position:absolute;left:7px;top:50%;transform:translateY(-5
 .ca-chapmenu [role=menuitem]{min-height:var(--ca-tap);min-width:44px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:#fff;font:500 15px/1.4 var(--ca-font);text-align:left;justify-content:flex-start;cursor:pointer;white-space:nowrap}
 .ca-chapmenu [role=menuitem][aria-current]{background:#ffffff26}
 .ca-chapmenu [role=menuitem]:hover,.ca-chapmenu [role=menuitem]:focus-visible{background:#ffffff33}
+/* L22 城市頁標題在腳本填入城市名前是空的，先保留一行高度，避免標題區往上跳（手機 CLS 0.119） */
+body.gallery #caption h1{min-height:1.1em}
+/* L22 城市頁底部縮圖列由腳本稍後填入，先依各寬度的縮圖比例保留高度（用容器寬度單位，百分比 min-height 在父層高度自動時無效） */
+body.gallery #deck{container-type:inline-size}
+body.gallery #strip{min-height:calc((100cqw - 84px) / 7 / 1.62 + 8px)}
+@media (max-width:1070px){body.gallery #strip{min-height:calc((100cqw - 56px) / 5 / 1.62 + 8px)}}
+@media (max-width:720px){body.gallery #strip{min-height:calc(32cqw / 1.29 + 8px)}}
+@media (max-height:570px) and (orientation:landscape){body.gallery #strip{min-height:calc(120px / 1.85 + 8px)}}
