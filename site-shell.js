@@ -76,7 +76,7 @@ const css=`
  .legal p:last-child{color:#c8d6e6}
  .back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:108px;border:1px solid #506782;border-radius:8px;font-size:13px;white-space:nowrap;padding:0 12px}
  @media(max-width:890px){.lead{align-items:flex-start;flex-direction:column;gap:21px}.columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.legal{flex-wrap:wrap;gap:12px}}
- @media(max-width:480px){.container{padding:36px 20px 22px}.lead{padding-bottom:28px}.lead .brand{margin-bottom:16px}.columns{padding:28px 0;gap:22px 10px}.group a{min-height:44px;font-size:14px}.cta{width:100%;gap:8px}.cta a{flex:1;padding:10px}.legal p{font-size:12px}}
+ @media(max-width:480px){.container{padding:36px 20px 22px}.lead{padding-bottom:28px}.lead .brand{margin-bottom:16px}.columns{padding:28px 0;gap:22px 10px}.group a{min-height:44px;min-width:44px;font-size:14px}.cta{width:100%;gap:8px}.cta a{flex:1;padding:10px}.legal p{font-size:12px}}
 `;
 const lightPalette=`
  :host{color:#10243b}
