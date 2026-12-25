@@ -29,3 +29,5 @@
 input#q, input#query{min-height:var(--ca-tap)}
 /* L07 說明頁的文字連結改為至少 44px 高的可點區 */
 body main > a[href]{display:inline-flex;align-items:center;min-height:var(--ca-tap)}
+/* L08 方法頁、驗證案例頁的獨立文字連結：可點高度至少 44px */
+.ca-taplink{display:inline-flex;align-items:center;min-height:var(--ca-tap)}
