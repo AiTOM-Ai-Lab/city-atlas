@@ -31,3 +31,5 @@ input#q, input#query{min-height:var(--ca-tap)}
 body main > a[href]{display:inline-flex;align-items:center;min-height:var(--ca-tap)}
 /* L08 方法頁、驗證案例頁的獨立文字連結：可點高度至少 44px */
 .ca-taplink{display:inline-flex;align-items:center;min-height:var(--ca-tap)}
+/* L09 週報分頁、城市頁模式切換、城市總覽快捷連結：可點高度至少 44px */
+nav.sections a, .modes a, .modes button, .hot a{min-height:var(--ca-tap)}
