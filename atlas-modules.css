@@ -1,0 +1,74 @@
+/* atlas-modules.css — 共用元件樣式：聲明條、卡片、篩選列、搜尋框、清單、詳情面板 */
+.ca-disclaimer{
+  font:500 14px/1.6 var(--ca-font);
+  color:var(--ca-notice-ink);
+  background:var(--ca-notice-bg);
+  border-bottom:1px solid var(--ca-notice-line);
+  padding:8px clamp(12px,3.4vw,68px);
+  text-align:center;
+}
+.ca-disclaimer strong{font-weight:700}
+.ca-disclaimer--footer{
+  border:1px solid var(--ca-notice-line);
+  border-radius:var(--ca-radius);
+  margin:16px auto;
+  max-width:min(100% - 24px,1200px);
+}
+/* 共用卡片外觀（供各頁掛 class 使用） */
+.ca-card{background:var(--ca-surface);border:1px solid var(--ca-line);border-radius:14px;color:var(--ca-ink)}
+.ca-filterbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ca-chip{min-height:var(--ca-tap);padding:0 14px;border:1px solid var(--ca-line);border-radius:999px;background:var(--ca-surface);color:var(--ca-ink)}
+.ca-search{min-height:var(--ca-tap);border:1px solid var(--ca-line);border-radius:var(--ca-radius);padding:0 14px;font:inherit}
+.ca-list{display:grid;gap:12px}
+.ca-detail{background:var(--ca-surface);border-radius:16px;color:var(--ca-ink)}
+/* 手機觸控目標：頁面內文字連結與按鈕最小高度 */
+@media (max-width:820px){
+  main a.sample-link, main p > a{display:inline-flex;align-items:center;min-height:var(--ca-tap)}
+}
+/* L06 搜尋輸入框本身的可點高度至少 44px（外框不變） */
+input#q, input#query{min-height:var(--ca-tap)}
+/* L07 說明頁的文字連結改為至少 44px 高的可點區 */
+body main > a[href]{display:inline-flex;align-items:center;min-height:var(--ca-tap)}
+/* L08 方法頁、驗證案例頁的獨立文字連結：可點高度至少 44px */
+.ca-taplink{display:inline-flex;align-items:center;min-height:var(--ca-tap)}
+/* L09 週報分頁、城市頁模式切換、城市總覽快捷連結：可點高度至少 44px */
+nav.sections a, .modes a, .modes button, .hot a{min-height:var(--ca-tap)}
+/* L13 共用「跳到主要內容」連結：平常隱藏，鍵盤 Tab 時出現 */
+.ca-skip{position:fixed;left:12px;top:-80px;z-index:1000;background:#10243b;color:#fff;padding:10px 16px;border-radius:8px;font:600 15px/1.4 var(--ca-font);text-decoration:none;transition:top .15s}
+.ca-skip:focus{top:12px;outline:3px solid #82c4ff;outline-offset:2px}
+main[tabindex="-1"]:focus{outline:none}
+/* L15 驗證案例步驟編號對比：#666 疊 0.76 透明度後僅 3.4:1，改為不透明（約 5.7:1） */
+nav button i{opacity:1}
+/* L16 首頁建議詞按鈕由腳本稍後插入，先保留高度避免版面跳動 */
+body.home #starters{min-height:44px}
+body.home #stats{min-height:22px}
+/* L16b 計畫介紹頁：固定頁首下方的聲明條預留頁首高度，避免 JS 事後補 margin 造成跳動 */
+html[data-shell="cinema"] .ca-disclaimer:not(.ca-disclaimer--footer){margin-top:var(--site-header-height,72px)}
+/* L16b 首頁搜尋鈕與地區篩選由腳本稍後填入內容，先保留最終寬度 */
+body.home #go{min-width:95px}
+body.home #shelfRegion{min-width:118px}
+body.home #filter{min-width:98px}
+/* L16b 首頁「搜尋條件」圖示由腳本稍後插入：先保留圖示位置，插入後以絕對定位放回原處 */
+body.home #filter{position:relative;padding-left:35px}
+body.home #filter svg{position:absolute;left:7px;top:50%;transform:translateY(-50%)}
+/* L16b 首頁卡片區稍後才填入：先保留至少一個畫面高度，頁尾聲明不會在視窗內被推走 */ body.home #shelf{min-height:100svh}
+/* L19 詳情面板內的次要按鈕可點高度至少 44px */ dialog button{min-height:var(--ca-tap)}
+/* L21 地圖城市標籤（首頁、智慧搜尋、城市總覽、計畫介紹的 .pin）可點高度至少 44px；外觀只增高 4px */
+#markers .pin, .scene .pin{min-height:var(--ca-tap);align-items:center;box-sizing:border-box}
+/* L21 計畫介紹頁段落圓點間距只有 21–30px，無法各自放大到 44px；另提供等效的「選擇段落」按鈕（44×44）與 4 個 44px 以上的選項 */
+.ca-chapmenu{position:absolute;right:0;bottom:calc(100% + 8px);z-index:4}
+.ca-chapmenu>button{width:var(--ca-tap);height:var(--ca-tap);border-radius:50%;border:1px solid #ffffff63;background:#03071044;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ca-chapmenu>button svg{width:18px;height:18px;fill:currentColor}
+.ca-chapmenu [role=menu]{position:absolute;right:0;bottom:calc(100% + 6px);display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;background:#0b1626f2;border:1px solid #ffffff33;min-width:150px}
+.ca-chapmenu [role=menu][hidden]{display:none}
+.ca-chapmenu [role=menuitem]{min-height:var(--ca-tap);min-width:44px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:#fff;font:500 15px/1.4 var(--ca-font);text-align:left;justify-content:flex-start;cursor:pointer;white-space:nowrap}
+.ca-chapmenu [role=menuitem][aria-current]{background:#ffffff26}
+.ca-chapmenu [role=menuitem]:hover,.ca-chapmenu [role=menuitem]:focus-visible{background:#ffffff33}
+/* L22 城市頁標題在腳本填入城市名前是空的，先保留一行高度，避免標題區往上跳（手機 CLS 0.119） */
+body.gallery #caption h1{min-height:1.1em}
+/* L22 城市頁底部縮圖列由腳本稍後填入，先依各寬度的縮圖比例保留高度（用容器寬度單位，百分比 min-height 在父層高度自動時無效） */
+body.gallery #deck{container-type:inline-size}
+body.gallery #strip{min-height:calc((100cqw - 84px) / 7 / 1.62 + 8px)}
+@media (max-width:1070px){body.gallery #strip{min-height:calc((100cqw - 56px) / 5 / 1.62 + 8px)}}
+@media (max-width:720px){body.gallery #strip{min-height:calc(32cqw / 1.29 + 8px)}}
+@media (max-height:570px) and (orientation:landscape){body.gallery #strip{min-height:calc(120px / 1.85 + 8px)}}

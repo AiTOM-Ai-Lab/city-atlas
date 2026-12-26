@@ -837,8 +837,8 @@ body[data-atlas-page="explore"].list #listView{overflow:visible}
 @media(max-height:570px) and (orientation:landscape){:root{--site-header-height:58px}}
 
 @media print{aitom-header,aitom-footer{display:none!important}}
-</style><script defer src="site-shell.js?v=25"></script><meta name="theme-color" content="#ffffff"></head>
-<body data-atlas-page="decision" class="atlas-decision"><aitom-header></aitom-header>
+</style><script defer src="site-shell.js?v=25"></script><meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="atlas-tokens.css"><link rel="stylesheet" href="atlas-modules.css"><script defer src="atlas-modules.js"></script></head>
+<body data-atlas-page="decision" class="atlas-decision"><aitom-header></aitom-header><div class="ca-disclaimer" role="note" data-ca-module="disclaimer">研究原型，尚未完成人工核閱，請勿作為投資決策依據</div>
 <main>
 <div class="top">
 <div><div class="k">臺北 · 居家照護 · 模擬練習</div>
@@ -846,7 +846,7 @@ body[data-atlas-page="explore"].list #listView{overflow:visible}
 <p>開發媒合平台前，先訪談 20 戶聘有外籍看護的家庭與 3 家機構。問清楚家屬上次找誰、等多久，最後付了多少錢。</p>
 <div class="tags"><span class="tag">虛構案例</span><span class="tag warm">請勿輸入真實資料</span></div>
 <div class="actions"><button onclick="go(4)">開始訪談</button><button class="flat" onclick="go(3)">試算損益</button><button class="flat" onclick="downloadPlan()">匯出模擬決策</button></div></div>
-<aside class="plot"><strong>模擬使用量</strong><p class="big">120 人</p><p>前期 100 人。新增的使用者有多少願意付費？</p><a href="sample.html">測試資料說明 ↗</a></aside></div>
+<aside class="plot"><strong>模擬使用量</strong><p class="big">120 人</p><p>前期 100 人。新增的使用者有多少願意付費？</p><a class="ca-taplink" href="sample.html">測試資料說明 ↗</a></aside></div>
 
 
 
@@ -891,7 +891,7 @@ body[data-atlas-page="explore"].list #listView{overflow:visible}
 <p class="status" id="state" role="status"></p><small>不會上傳。只在按下儲存後寫入這個瀏覽器，重新開啟時嘗試載入。私密模式或檔案預覽器可能無法保留，請另存決策書。</small></section>
 <div class="between end"><button class="flat" id="prev">上一步</button><button id="next"></button></div>
 </main>
-<aitom-footer></aitom-footer>
+<div class="ca-disclaimer ca-disclaimer--footer" role="note" data-ca-module="disclaimer">研究原型，尚未完成人工核閱，請勿作為投資決策依據</div><aitom-footer></aitom-footer>
 <script>
 const data={signals:window.demoSignals,hyps:[['時間配對','測試改時段能否成功媒合。'],['人力缺口','觀察增加人力後的等候時間。']],facts:['城市','背景'].map((scope,i)=>({scope,id:'TEST-'+(i+1),year:'2024',label:'模擬服務人數',status:'模擬',src:'sample.html',value:i?550:120,unit:'人'})),q:['家屬','照顧者','承辦人','服務站','排班員','協調者'].map(x=>[x,['作為'+x+'，最近一次服務怎麼安排？','當時還有其他時段可選嗎？','誰負擔費用？']])}, $=id=>document.getElementById(id), stages=['查證據','比假設','看在地','算損益','做訪談','記結果'],sections=[...document.querySelectorAll('section')];
 let current=0;
